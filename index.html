@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Bahan Ajar Digital IPA-PjBL Kelas 8 — SMP Negeri 3 Bandung</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      scroll-behavior: smooth;
+    }
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.24), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(6, 95, 70, 0.14), transparent 44%);
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.14);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeInUp 0.28s ease forwards;
+    }
+    .modal-backdrop {
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+    }
+    .toast-enter {
+      animation: fadeInUp 0.22s ease forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#beranda" class="flex items-center gap-3 min-w-0 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 3h6" />
+            <path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3" />
+            <path d="M7.5 14h9" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm font-extrabold tracking-tight text-slate-900 truncate">IPA-PjBL Kelas 8</div>
+          <div class="text-[11px] font-medium text-emerald-700 truncate">SMP Negeri 3 Bandung</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="#daftar-modul" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 transition-colors">
+          Daftar Modul
+        </a>
+        <a href="#alur-pjbl" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 transition-colors">
+          Sintaks PjBL
+        </a>
+        <button id="btnAdminToggle" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 shadow-xs transition-all">
+          <svg id="adminLockIcon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span id="adminBtnLabel">Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="beranda" class="flex-1">
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-emerald-900 via-teal-800 to-emerald-800 text-white hero-pattern">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-emerald-50 text-[11px] font-semibold tracking-wide mb-5">
+            <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+            Kurikulum Merdeka &bull; Project-Based Learning (PjBL)
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-tight">
+            Portal Bahan Ajar Digital<br class="hidden sm:block" />
+            <span class="text-emerald-200">IPA-PjBL Kelas 8</span>
+          </h1>
+          <p class="mt-4 text-sm sm:text-base text-emerald-50/90 leading-relaxed max-w-2xl">
+            Pusat akses modul digital interaktif berbasis proyek untuk peserta didik kelas 8 SMP Negeri 3 Bandung. Dilengkapi simulasi sains, audio narasi, komik pembelajaran, dan kuis pemahaman.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-2.5 text-xs font-medium">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/12 border border-white/20 text-white">
+              <svg class="w-3.5 h-3.5 text-emerald-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span>Penyusun: <strong>Isep Abdul Malik</strong></span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/12 border border-white/20 text-white">
+              <svg class="w-3.5 h-3.5 text-emerald-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18" />
+                <path d="M5 21V7l7-4 7 4v14" />
+                <path d="M9 21v-6h6v6" />
+              </svg>
+              <span>Sekolah: <strong>SMP Negeri 3 Bandung</strong></span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/12 border border-white/20 text-white">
+              <svg class="w-3.5 h-3.5 text-emerald-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+              <span>Kelas: <strong>VIII (8-1 s.d. 8-9)</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Stats -->
+        <div class="mt-8 grid grid-cols-3 gap-3 sm:gap-4 max-w-lg">
+          <div class="rounded-2xl bg-white/10 border border-white/15 px-4 py-3 backdrop-blur-xs">
+            <div id="statTotal" class="text-2xl font-extrabold text-white">0</div>
+            <div class="text-[11px] font-medium text-emerald-100 mt-0.5">Total Modul</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 px-4 py-3 backdrop-blur-xs">
+            <div id="statAktif" class="text-2xl font-extrabold text-emerald-200">0</div>
+            <div class="text-[11px] font-medium text-emerald-100 mt-0.5">Modul Aktif</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 px-4 py-3 backdrop-blur-xs">
+            <div id="statSegera" class="text-2xl font-extrabold text-amber-200">0</div>
+            <div class="text-[11px] font-medium text-emerald-100 mt-0.5">Segera Hadir</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sintaks PjBL -->
+    <section id="alur-pjbl" class="max-w-6xl mx-auto px-4 sm:px-6 -mt-6 relative z-10">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3.5">
+          <div>
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Alur Sintaks Project-Based Learning (PjBL)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Setiap modul baru dirancang mengikuti enam tahapan proyek ini.</p>
+          </div>
+        </div>
+        <div id="pjblSteps" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Admin Control Bar (Hidden until logged in) -->
+    <section id="adminBar" class="hidden max-w-6xl mx-auto px-4 sm:px-6 mt-6">
+      <div class="rounded-2xl border-2 border-emerald-500/40 bg-emerald-50/90 p-4 sm:p-5 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-sm font-extrabold text-emerald-950">Mode Admin Aktif</h2>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 text-[10px] font-bold">Siap Kelola &amp; Ekspor ke GitHub</span>
+              </div>
+              <p class="text-xs text-emerald-900/80 mt-0.5 leading-relaxed">
+                Perubahan sementara tersimpan di browser ini. Untuk memublikasikan ke semua siswa di GitHub Pages, klik <strong>Ekspor JSON (GitHub)</strong> lalu unggah sebagai <code class="px-1 py-0.5 rounded bg-white/80 font-semibold">modules.json</code> atau tempel ke <code class="px-1 py-0.5 rounded bg-white/80 font-semibold">DEFAULT_MODULES</code> di dalam <code class="px-1 py-0.5 rounded bg-white/80 font-semibold">index.html</code>.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="btnAddModule" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Tambah Modul
+            </button>
+            <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-emerald-200 text-emerald-900 text-xs font-bold cursor-pointer transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              Impor JSON
+              <input id="inputImportJson" type="file" accept=".json,application/json" class="sr-only" />
+            </label>
+            <button id="btnExportJson" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Ekspor JSON (GitHub)
+            </button>
+            <button id="btnAdminLogout" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-600 hover:text-rose-700 text-xs font-bold transition-colors">
+              Keluar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar Modul -->
+    <section id="daftar-modul" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Daftar Bahan Ajar Digital</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Pilih modul untuk membuka versi web interaktif atau mengunduh paket ePUB 3.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input id="searchInput" type="search" placeholder="Cari judul, bab, atau proyek..." class="w-full sm:w-64 pl-9 pr-3 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          </div>
+          <div class="inline-flex p-1 rounded-xl bg-slate-200/70 gap-1" role="tablist" aria-label="Filter status modul">
+            <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-xs transition-all">Semua</button>
+            <button type="button" data-filter="Aktif" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Aktif</button>
+            <button type="button" data-filter="Segera Hadir" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Segera</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Container -->
+      <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            <path d="M9 9h6" />
+            <path d="M9 13h4" />
+          </svg>
+        </div>
+        <h3 id="emptyTitle" class="text-base sm:text-lg font-extrabold text-slate-900">Belum Ada Modul yang Dipublikasikan</h3>
+        <p id="emptyDesc" class="mt-2 text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
+          Daftar bahan ajar digital IPA-PjBL Kelas 8 masih kosong. Modul akan ditambahkan secara bertahap melalui GitHub atau Panel Admin.
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-2.5">
+          <button id="btnEmptyAction" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span id="emptyActionLabel">Masuk Mode Admin</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-700">Portal Bahan Ajar Digital IPA-PjBL Kelas 8</strong> &bull; SMP Negeri 3 Bandung
+      </div>
+      <div>
+        Penyusun: <strong class="text-slate-700">Isep Abdul Malik</strong>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Login Admin -->
+  <div id="modalLogin" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in">
+      <div class="px-6 pt-6 pb-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Login Admin Portal</h3>
+              <p class="text-xs text-slate-500">Masukkan password untuk mengelola modul.</p>
+            </div>
+          </div>
+          <button type="button" data-close-modal="modalLogin" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg" aria-label="Tutup">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+
+        <form id="formLogin" class="mt-5 space-y-3">
+          <div>
+            <label for="adminPassword" class="block text-xs font-bold text-slate-700 mb-1.5">Password Admin</label>
+            <div class="relative">
+              <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Masukkan password..." class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" required />
+              <button id="btnTogglePwd" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1" aria-label="Tampilkan password">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg>
+              </button>
+            </div>
+            <p id="loginError" class="hidden text-xs font-semibold text-rose-600 mt-1.5">Password salah. Silakan coba lagi.</p>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition-colors">
+            Masuk Panel Admin
+          </button>
+        </form>
+      </div>
+      <div class="px-6 py-3 bg-slate-50 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
+        Catatan: Autentikasi berjalan di sisi browser untuk kemudahan pengelolaan pada halaman statis GitHub Pages.
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Tambah / Edit Modul -->
+  <div id="modalModule" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-in">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="modalModuleTitle" class="text-base font-extrabold text-slate-900">Tambah Modul Baru</h3>
+        <button type="button" data-close-modal="modalModule" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg" aria-label="Tutup">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <form id="formModule" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+        <input id="modId" type="hidden" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="modTitle" class="block text-xs font-bold text-slate-700 mb-1">Judul Modul <span class="text-rose-500">*</span></label>
+            <input id="modTitle" type="text" required placeholder="Mis. Getaran &amp; Gelombang" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="modChapter" class="block text-xs font-bold text-slate-700 mb-1">Label Bab</label>
+            <input id="modChapter" type="text" placeholder="Mis. Bab 1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="modProject" class="block text-xs font-bold text-slate-700 mb-1">Target Proyek PjBL</label>
+          <input id="modProject" type="text" placeholder="Mis. Merancang alat peraga sederhana berbasis konsep IPA" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+        </div>
+
+        <div>
+          <label for="modDesc" class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Singkat</label>
+          <textarea id="modDesc" rows="2" placeholder="Ringkasan materi dan manfaatnya untuk siswa..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="modStatus" class="block text-xs font-bold text-slate-700 mb-1">Status</label>
+            <select id="modStatus" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500">
+              <option value="Aktif">Aktif (Siap Dibuka)</option>
+              <option value="Segera Hadir">Segera Hadir</option>
+            </select>
+          </div>
+          <div>
+            <label for="modColor" class="block text-xs font-bold text-slate-700 mb-1">Warna Aksen Kartu</label>
+            <select id="modColor" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500">
+              <option value="emerald">Hijau (Emerald)</option>
+              <option value="blue">Biru</option>
+              <option value="orange">Jingga</option>
+              <option value="purple">Ungu</option>
+              <option value="pink">Merah Muda</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-xs font-bold text-slate-700 mb-1.5">Fitur di Dalam Modul</span>
+          <div class="flex flex-wrap gap-2">
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium cursor-pointer hover:bg-slate-50">
+              <input type="checkbox" name="modFeature" value="Simulasi" class="accent-emerald-600" checked /> Simulasi
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium cursor-pointer hover:bg-slate-50">
+              <input type="checkbox" name="modFeature" value="Audio" class="accent-emerald-600" /> Audio
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium cursor-pointer hover:bg-slate-50">
+              <input type="checkbox" name="modFeature" value="Komik" class="accent-emerald-600" /> Komik
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium cursor-pointer hover:bg-slate-50">
+              <input type="checkbox" name="modFeature" value="Kuis" class="accent-emerald-600" checked /> Kuis &amp; Piagam
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="modHtmlUrl" class="block text-xs font-bold text-slate-700 mb-1">File / Link HTML</label>
+            <input id="modHtmlUrl" type="text" placeholder="Mis. modul_1.html atau https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="modEpubUrl" class="block text-xs font-bold text-slate-700 mb-1">File / Link ePUB (Opsional)</label>
+            <input id="modEpubUrl" type="text" placeholder="Mis. modul_1.epub atau https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" data-close-modal="modalModule" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs">Simpan Modul</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Ekspor JSON untuk GitHub -->
+  <div id="modalExport" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Ekspor Data Modul untuk GitHub</h3>
+          <p class="text-xs text-slate-500">Salin atau unduh sebagai <code class="font-semibold text-slate-700">modules.json</code> di repositori GitHub Anda.</p>
+        </div>
+        <button type="button" data-close-modal="modalExport" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg" aria-label="Tutup">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-950 leading-relaxed">
+          <strong>Cara memperbarui di GitHub Pages:</strong>
+          <ol class="list-decimal list-inside mt-1 space-y-1 text-emerald-900/90">
+            <li>Klik <strong>Unduh modules.json</strong> (atau <strong>Salin JSON</strong>).</li>
+            <li>Unggah file <code class="px-1 rounded bg-white/80 font-semibold">modules.json</code> ke folder yang sama dengan <code class="px-1 rounded bg-white/80 font-semibold">index.html</code> di repositori GitHub (bersama file <code class="px-1 rounded bg-white/80 font-semibold">.html</code> / <code class="px-1 rounded bg-white/80 font-semibold">.epub</code> modul).</li>
+            <li>Alternatif satu file: tempel isi JSON di bawah ke dalam variabel <code class="px-1 rounded bg-white/80 font-semibold">DEFAULT_MODULES</code> di dalam <code class="px-1 rounded bg-white/80 font-semibold">index.html</code>.</li>
+          </ol>
+        </div>
+
+        <textarea id="exportJsonArea" readonly rows="10" class="w-full p-3.5 rounded-xl bg-slate-900 text-emerald-200 font-mono text-xs leading-relaxed border border-slate-700 focus:outline-none"></textarea>
+
+        <div class="flex flex-wrap items-center justify-end gap-2">
+          <button id="btnCopyJson" type="button" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition-colors">Salin JSON</button>
+          <button id="btnDownloadJson" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors">Unduh modules.json</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Konfirmasi Hapus -->
+  <div id="modalDelete" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 p-6 animate-in">
+      <h3 class="text-base font-extrabold text-slate-900">Hapus Modul?</h3>
+      <p id="deleteModuleDesc" class="mt-2 text-xs text-slate-600 leading-relaxed"></p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button type="button" data-close-modal="modalDelete" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">Batal</button>
+        <button id="btnConfirmDelete" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Info Tautan Modul -->
+  <div id="modalLinkInfo" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 p-6 animate-in">
+      <h3 class="text-base font-extrabold text-slate-900">Tautan Belum Diisi</h3>
+      <p id="linkInfoText" class="mt-2 text-xs text-slate-600 leading-relaxed"></p>
+      <div class="mt-5 flex justify-end">
+        <button type="button" data-close-modal="modalLinkInfo" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg toast-enter"></div>
+
+  <script>
+    /**
+     * PENGISIAN MANUAL DI GITHUB (OPSIONAL SATU FILE):
+     * Anda bisa langsung mengisi daftar modul di array DEFAULT_MODULES di bawah ini,
+     * ATAU membuat file `modules.json` di folder yang sama dengan `index.html`.
+     * Contoh format item:
+     * {
+     *   "id": "mod-1",
+     *   "title": "Tekanan Zat dan Penerapannya",
+     *   "chapter": "Bab 1",
+     *   "project": "Merancang Kapal Selam Mini Sederhana",
+     *   "desc": "Eksplorasi tekanan hidrostatis dan hukum Archimedes berbasis proyek.",
+     *   "status": "Aktif",
+     *   "color": "emerald",
+     *   "features": ["Simulasi", "Audio", "Komik", "Kuis"],
+     *   "htmlUrl": "IPA_Kelas8_Tekanan.html",
+     *   "epubUrl": "IPA_Kelas8_Tekanan.epub"
+     * }
+     */
+    const DEFAULT_MODULES = [];
+
+    const ADMIN_PASSWORD = "smpn3bdg";
+    const STORAGE_KEY = "ipa_pjbl_k8_modules_v1";
+    const ADMIN_SESSION_KEY = "ipa_pjbl_k8_admin_v1";
+
+    const PJBL_STEPS = [
+      { step: "1", title: "Encounter a Puzzling Situation", desc: "Komik/audio pemantik." },
+      { step: "2", title: "Explore Reactions to the Situation", desc: "Reaksi awal dan pertanyaan pemantik siswa." },
+      { step: "3", title: "Formulate the Study Task & Organize for Study", desc: "Rumusan tugas, subtopik, peran kelompok." },
+      { step: "4", title: "Independent and Group Study", desc: "Simulasi visual interaktif yang relevan dan grafik data akurat." },
+      { step: "5", title: "Analyze Progress and Process", desc: "Analisis kemajuan, sintesis, dan presentasi temuan." },
+      { step: "6", title: "Recycling Activity", desc: "Ujian pemahaman bervariasi (minimal 10 soal) serta piagam/motivasi." }
+    ];
+
+    const COLOR_MAP = {
+      emerald: {
+        bar: "from-emerald-600 to-teal-600",
+        badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
+        btn: "bg-emerald-600 hover:bg-emerald-700 text-white"
+      },
+      blue: {
+        bar: "from-blue-600 to-sky-500",
+        badge: "bg-blue-50 text-blue-700 border-blue-200",
+        btn: "bg-blue-600 hover:bg-blue-700 text-white"
+      },
+      orange: {
+        bar: "from-orange-500 to-amber-500",
+        badge: "bg-orange-50 text-orange-700 border-orange-200",
+        btn: "bg-orange-500 hover:bg-orange-600 text-white"
+      },
+      purple: {
+        bar: "from-violet-600 to-purple-500",
+        badge: "bg-violet-50 text-violet-700 border-violet-200",
+        btn: "bg-violet-600 hover:bg-violet-700 text-white"
+      },
+      pink: {
+        bar: "from-pink-600 to-rose-500",
+        badge: "bg-pink-50 text-pink-700 border-pink-200",
+        btn: "bg-pink-600 hover:bg-pink-700 text-white"
+      }
+    };
+
+    const state = {
+      modules: [...DEFAULT_MODULES],
+      isAdmin: false,
+      filterStatus: "all",
+      searchQuery: "",
+      pendingDeleteId: null
+    };
+
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) { /* ignore */ }
+    }
+    function safeRemoveStorage(key) {
+      try { localStorage.removeItem(key); } catch (e) { /* ignore */ }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sanitizeUrl(url) {
+      const trimmed = String(url || "").trim();
+      if (!trimmed) return "";
+      if (/^(javascript|data|vbscript):/i.test(trimmed)) return "";
+      return trimmed;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("hidden");
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+    }
+
+    function saveModulesLocal() {
+      safeSetStorage(STORAGE_KEY, JSON.stringify(state.modules));
+    }
+
+    function renderPjblSteps() {
+      const container = document.getElementById("pjblSteps");
+      container.innerHTML = PJBL_STEPS.map((s) => `
+        <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 flex items-start gap-2.5">
+          <div class="w-6 h-6 rounded-lg bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${escapeHtml(s.step)}</div>
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-slate-900">${escapeHtml(s.title)}</div>
+            <div class="text-[11px] text-slate-500 leading-snug mt-0.5">${escapeHtml(s.desc)}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateAdminUI() {
+      const bar = document.getElementById("adminBar");
+      const label = document.getElementById("adminBtnLabel");
+      const btnToggle = document.getElementById("btnAdminToggle");
+
+      if (state.isAdmin) {
+        bar.classList.remove("hidden");
+        label.textContent = "Admin Aktif";
+        btnToggle.classList.add("bg-emerald-600", "text-white", "border-emerald-600");
+        btnToggle.classList.remove("bg-white", "text-slate-700", "border-slate-200");
+      } else {
+        bar.classList.add("hidden");
+        label.textContent = "Admin";
+        btnToggle.classList.remove("bg-emerald-600", "text-white", "border-emerald-600");
+        btnToggle.classList.add("bg-white", "text-slate-700", "border-slate-200");
+      }
+    }
+
+    function renderModules() {
+      const grid = document.getElementById("modulesGrid");
+      const emptyState = document.getElementById("emptyState");
+      const emptyTitle = document.getElementById("emptyTitle");
+      const emptyDesc = document.getElementById("emptyDesc");
+      const emptyActionLabel = document.getElementById("emptyActionLabel");
+
+      const total = state.modules.length;
+      const aktif = state.modules.filter((m) => m.status === "Aktif").length;
+      const segera = state.modules.filter((m) => m.status !== "Aktif").length;
+
+      document.getElementById("statTotal").textContent = String(total);
+      document.getElementById("statAktif").textContent = String(aktif);
+      document.getElementById("statSegera").textContent = String(segera);
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.modules.filter((m) => {
+        const matchStatus = state.filterStatus === "all" || m.status === state.filterStatus;
+        if (!matchStatus) return false;
+        if (!q) return true;
+        const hay = `${m.title} ${m.chapter || ""} ${m.project || ""} ${m.desc || ""}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        grid.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+
+        if (total === 0) {
+          emptyTitle.textContent = "Belum Ada Modul yang Dipublikasikan";
+          emptyDesc.textContent = state.isAdmin
+            ? "Silakan klik Tambah Modul untuk menyusun daftar modul baru, lalu ekspor sebagai modules.json ke repositori GitHub."
+            : "Daftar bahan ajar digital IPA-PjBL Kelas 8 masih kosong. Modul akan ditambahkan secara bertahap melalui GitHub atau Panel Admin.";
+          emptyActionLabel.textContent = state.isAdmin ? "Tambah Modul Pertama" : "Masuk Mode Admin";
+        } else {
+          emptyTitle.textContent = "Modul Tidak Ditemukan";
+          emptyDesc.textContent = "Tidak ada modul yang cocok dengan kata kunci atau filter status saat ini.";
+          emptyActionLabel.textContent = "Reset Pencarian";
+        }
+        return;
+      }
+
+      grid.classList.remove("hidden");
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered.map((m) => {
+        const theme = COLOR_MAP[m.color] || COLOR_MAP.emerald;
+        const isActive = m.status === "Aktif";
+        const htmlUrl = sanitizeUrl(m.htmlUrl);
+        const epubUrl = sanitizeUrl(m.epubUrl);
+        const feats = Array.isArray(m.features) ? m.features : [];
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs card-hover flex flex-col">
+            <div class="h-2 bg-gradient-to-r ${theme.bar}"></div>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${theme.badge}">
+                  ${escapeHtml(m.chapter || "Modul PjBL")}
+                </span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${isActive ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+                  <span class="w-1.5 h-1.5 rounded-full ${isActive ? "bg-emerald-500" : "bg-amber-500"}"></span>
+                  ${escapeHtml(m.status || "Segera Hadir")}
+                </span>
+              </div>
+
+              <h3 class="text-base font-extrabold text-slate-900 leading-snug">${escapeHtml(m.title)}</h3>
+              ${m.project ? `
+                <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-100 text-[11px] text-slate-700 leading-snug">
+                  <span class="font-bold text-slate-900">Proyek:</span> ${escapeHtml(m.project)}
+                </div>
+              ` : ""}
+              ${m.desc ? `<p class="mt-2.5 text-xs text-slate-500 leading-relaxed flex-1">${escapeHtml(m.desc)}</p>` : `<div class="flex-1"></div>`}
+
+              ${feats.length ? `
+                <div class="mt-3.5 flex flex-wrap gap-1.5">
+                  ${feats.map((f) => `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">${escapeHtml(f)}</span>`).join("")}
+                </div>
+              ` : ""}
+
+              <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                ${isActive ? (
+                  htmlUrl
+                    ? `<a href="${escapeHtml(htmlUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold shadow-xs transition-colors ${theme.btn}">Buka Materi Web</a>`
+                    : `<button type="button" data-missing-link="${escapeHtml(m.title)}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold shadow-xs transition-colors ${theme.btn}">Buka Materi Web</button>`
+                ) : `
+                  <button type="button" disabled class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-400 cursor-not-allowed">Segera Hadir</button>
+                `}
+                ${isActive && epubUrl ? `
+                  <a href="${escapeHtml(epubUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">ePUB</a>
+                ` : ""}
+              </div>
+
+              ${state.isAdmin ? `
+                <div class="mt-2.5 flex items-center justify-end gap-2">
+                  <button type="button" data-edit-id="${escapeHtml(m.id)}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition-colors">Edit</button>
+                  <button type="button" data-delete-id="${escapeHtml(m.id)}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 transition-colors">Hapus</button>
+                </div>
+              ` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModuleForm(mod) {
+      document.getElementById("modalModuleTitle").textContent = mod ? "Edit Modul" : "Tambah Modul Baru";
+      document.getElementById("modId").value = mod ? mod.id : "";
+      document.getElementById("modTitle").value = mod ? (mod.title || "") : "";
+      document.getElementById("modChapter").value = mod ? (mod.chapter || "") : "";
+      document.getElementById("modProject").value = mod ? (mod.project || "") : "";
+      document.getElementById("modDesc").value = mod ? (mod.desc || "") : "";
+      document.getElementById("modStatus").value = mod ? (mod.status || "Aktif") : "Aktif";
+      document.getElementById("modColor").value = mod ? (mod.color || "emerald") : "emerald";
+      document.getElementById("modHtmlUrl").value = mod ? (mod.htmlUrl || "") : "";
+      document.getElementById("modEpubUrl").value = mod ? (mod.epubUrl || "") : "";
+
+      const feats = mod && Array.isArray(mod.features) ? mod.features : ["Simulasi", "Kuis"];
+      document.querySelectorAll('input[name="modFeature"]').forEach((cb) => {
+        cb.checked = feats.includes(cb.value);
+      });
+      openModal("modalModule");
+    }
+
+    async function loadInitialModules() {
+      const saved = safeGetStorage(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            state.modules = parsed;
+            renderModules();
+          }
+        } catch (e) { /* ignore */ }
+      }
+
+      if (location.protocol === "https:" || location.protocol === "http:") {
+        try {
+          const res = await fetch("./modules.json", { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && (!saved || state.modules.length === 0)) {
+              state.modules = data;
+              renderModules();
+            }
+          }
+        } catch (e) {
+          // modules.json belum dibuat — biarkan kosong sesuai DEFAULT_MODULES
+        }
+      }
+    }
+
+    function bindEvents() {
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+      });
+
+      ["modalLogin", "modalModule", "modalExport", "modalDelete", "modalLinkInfo"].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener("click", (e) => {
+          if (e.target === el) closeModal(id);
+        });
+      });
+
+      document.getElementById("btnAdminToggle").addEventListener("click", () => {
+        if (state.isAdmin) {
+          document.getElementById("adminBar").scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          document.getElementById("loginError").classList.add("hidden");
+          document.getElementById("adminPassword").value = "";
+          openModal("modalLogin");
+          setTimeout(() => document.getElementById("adminPassword").focus(), 60);
+        }
+      });
+
+      document.getElementById("btnTogglePwd").addEventListener("click", () => {
+        const input = document.getElementById("adminPassword");
+        input.type = input.type === "password" ? "text" : "password";
+      });
+
+      document.getElementById("formLogin").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pwd = document.getElementById("adminPassword").value;
+        if (pwd === ADMIN_PASSWORD) {
+          state.isAdmin = true;
+          safeSetStorage(ADMIN_SESSION_KEY, "1");
+          closeModal("modalLogin");
+          updateAdminUI();
+          renderModules();
+          showToast("Mode Admin aktif.");
+        } else {
+          document.getElementById("loginError").classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("btnAdminLogout").addEventListener("click", () => {
+        state.isAdmin = false;
+        safeRemoveStorage(ADMIN_SESSION_KEY);
+        updateAdminUI();
+        renderModules();
+        showToast("Keluar dari Mode Admin.");
+      });
+
+      document.getElementById("btnAddModule").addEventListener("click", () => openModuleForm(null));
+
+      document.getElementById("formModule").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("modId").value || `mod-${Date.now()}`;
+        const features = Array.from(document.querySelectorAll('input[name="modFeature"]:checked')).map((c) => c.value);
+        const item = {
+          id,
+          title: document.getElementById("modTitle").value.trim(),
+          chapter: document.getElementById("modChapter").value.trim(),
+          project: document.getElementById("modProject").value.trim(),
+          desc: document.getElementById("modDesc").value.trim(),
+          status: document.getElementById("modStatus").value,
+          color: document.getElementById("modColor").value,
+          features,
+          htmlUrl: document.getElementById("modHtmlUrl").value.trim(),
+          epubUrl: document.getElementById("modEpubUrl").value.trim()
+        };
+
+        const idx = state.modules.findIndex((m) => m.id === id);
+        if (idx >= 0) {
+          state.modules[idx] = item;
+          showToast("Modul berhasil diperbarui.");
+        } else {
+          state.modules.push(item);
+          showToast("Modul baru berhasil ditambahkan.");
+        }
+        saveModulesLocal();
+        closeModal("modalModule");
+        renderModules();
+      });
+
+      document.getElementById("modulesGrid").addEventListener("click", (e) => {
+        const editBtn = e.target.closest("[data-edit-id]");
+        if (editBtn) {
+          const found = state.modules.find((m) => m.id === editBtn.getAttribute("data-edit-id"));
+          if (found) openModuleForm(found);
+          return;
+        }
+        const delBtn = e.target.closest("[data-delete-id]");
+        if (delBtn) {
+          const found = state.modules.find((m) => m.id === delBtn.getAttribute("data-delete-id"));
+          if (found) {
+            state.pendingDeleteId = found.id;
+            document.getElementById("deleteModuleDesc").textContent = `Modul "${found.title}" akan dihapus dari daftar portal.`;
+            openModal("modalDelete");
+          }
+          return;
+        }
+        const missBtn = e.target.closest("[data-missing-link]");
+        if (missBtn) {
+          const title = missBtn.getAttribute("data-missing-link");
+          document.getElementById("linkInfoText").textContent = `Tautan HTML untuk modul "${title}" belum diisi. Silakan masuk Mode Admin untuk menambahkan nama file atau URL.`;
+          openModal("modalLinkInfo");
+        }
+      });
+
+      document.getElementById("btnConfirmDelete").addEventListener("click", () => {
+        if (state.pendingDeleteId) {
+          state.modules = state.modules.filter((m) => m.id !== state.pendingDeleteId);
+          state.pendingDeleteId = null;
+          saveModulesLocal();
+          renderModules();
+          showToast("Modul telah dihapus.");
+        }
+        closeModal("modalDelete");
+      });
+
+      document.getElementById("btnExportJson").addEventListener("click", () => {
+        document.getElementById("exportJsonArea").value = JSON.stringify(state.modules, null, 2);
+        openModal("modalExport");
+      });
+
+      document.getElementById("btnCopyJson").addEventListener("click", async () => {
+        const area = document.getElementById("exportJsonArea");
+        const text = area.value;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            area.select();
+            document.execCommand("copy");
+          }
+          showToast("JSON berhasil disalin.");
+        } catch (e) {
+          area.select();
+          document.execCommand("copy");
+          showToast("JSON berhasil disalin.");
+        }
+      });
+
+      document.getElementById("btnDownloadJson").addEventListener("click", () => {
+        const blob = new Blob([document.getElementById("exportJsonArea").value], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "modules.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("File modules.json diunduh.");
+      });
+
+      document.getElementById("inputImportJson").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!Array.isArray(parsed)) throw new Error("Format harus array JSON.");
+            state.modules = parsed;
+            saveModulesLocal();
+            renderModules();
+            showToast(`Berhasil mengimpor ${parsed.length} modul.`);
+          } catch (err) {
+            showToast("Gagal impor: format JSON tidak valid.");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderModules();
+      });
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.filterStatus = btn.getAttribute("data-filter");
+          document.querySelectorAll(".filter-btn").forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? "filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-xs transition-all"
+              : "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all";
+          });
+          renderModules();
+        });
+      });
+
+      document.getElementById("btnEmptyAction").addEventListener("click", () => {
+        if (state.modules.length > 0) {
+          state.searchQuery = "";
+          state.filterStatus = "all";
+          document.getElementById("searchInput").value = "";
+          document.querySelectorAll(".filter-btn").forEach((b, i) => {
+            b.className = i === 0
+              ? "filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-xs transition-all"
+              : "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all";
+          });
+          renderModules();
+          return;
+        }
+        if (state.isAdmin) {
+          openModuleForm(null);
+        } else {
+          document.getElementById("loginError").classList.add("hidden");
+          document.getElementById("adminPassword").value = "";
+          openModal("modalLogin");
+          setTimeout(() => document.getElementById("adminPassword").focus(), 60);
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      state.isAdmin = safeGetStorage(ADMIN_SESSION_KEY) === "1";
+      renderPjblSteps();
+      updateAdminUI();
+      bindEvents();
+      renderModules();
+      loadInitialModules();
+    });
+  </script>
+</body>
+</html>
