@@ -17,7 +17,7 @@
     "project": "Poster / Infografis Perbandingan Sel Hewan vs Sel Tumbuhan yang menyoroti 3 kunci pembeda utama (dinding sel, kloroplas, dan vakuola besar) untuk menjawab paradoks kucing lincah vs pohon beringin kaku. Laporan Bukti Simulasi berisi tabel data organel dan catatan hasil pengamatan dari Laboratorium Virtual Mikroskop Cahaya serta Simulasi Eksplorasi Organel Sel.",
     "desc": "Modul bernuansa merah muda ini menerapkan 6 sintaks Project-Based Learning (PjBL) untuk membongkar paradoks kehidupan di taman SMP Negeri 3 Bandung: mengapa kucing bisa berlari lincah sementara pohon beringin berdiri kaku seumur hidupnya padahal keduanya sama-sama tersusun atas sel?",
     "status": "Aktif",
-    "color": "red",
+    "color": "blue",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA-PjBL_Kelas8_Sel_Hewan_dan_Sel_Tumbuhan.html"
   },
@@ -28,7 +28,7 @@
     "project": "Secara berkelompok (4 orang), kalian akan merancang dan mempresentasikan Poster / Infografik Mini & Peta Tugas Spesialisasi Sel (cetak atau digital) yang membandingkan minimal 3 sel hewan/manusia (sel darah merah, sel otot, sel saraf) dan 2 sel tumbuhan (sel rambut akar, sel penjaga stomata), lengkap dengan bukti struktur–fungsi serta alur Sel → Jaringan → Organ → Sistem Organ → Organisme.",
     "desc": "Modul proyek interaktif IPA Kelas VIII berbasis 6 Sintaks Project-Based Learning (PjBL) yang membedah bagaimana sel hewan/manusia dan tumbuhan mengalami spesialisasi bentuk serta organel sesuai fungsinya, hingga bersatu membentuk jaringan, organ, sistem organ, dan organisme.",
     "status": "Aktif",
-    "color": "orange",
+    "color": "purple",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA-PjBL_Kelas8_Spesialisasi_Sel.html"
   },
@@ -39,7 +39,7 @@
     "project": "Siswa merancang satu publikasi digital (infografis/poster digital di Canva atau slide ringkas) yang memadukan hasil audit label Informasi Nilai Gizi (ING) jajanan harian, rancangan menu seimbang 1 hari sesuai kebutuhan kalori remaja, peta kerja organ–enzim pencernaan untuk menu tersebut, serta tips pencegahan gangguan pencernaan.",
     "desc": "Modul proyek interaktif yang mengajakmu berperan sebagai detektif biologi untuk membongkar perjalanan makanan sepanjang saluran pencernaan 9 meter—mulai dari zat gizi, kerja otot peristaltik anti-gravitasi, enzim pencerna, hingga perancangan menu sehat remaja.",
     "status": "Aktif",
-    "color": "ungu",
+    "color": "emerald",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA-PjBL_Kelas8_Makanan_dan_Sistem_Pencernaan.html"
   }
