@@ -31,5 +31,16 @@
     "color": "orange",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA-PjBL_Kelas8_Spesialisasi_Sel.html"
+  },
+  {
+    "id": "mod4",
+    "title": "Makanan dan Sistem Pencernaan",
+    "chapter": "Bab 2 - Makanan dan Sistem Pencernaan",
+    "project": "Siswa merancang satu publikasi digital (infografis/poster digital di Canva atau slide ringkas) yang memadukan hasil audit label Informasi Nilai Gizi (ING) jajanan harian, rancangan menu seimbang 1 hari sesuai kebutuhan kalori remaja, peta kerja organ–enzim pencernaan untuk menu tersebut, serta tips pencegahan gangguan pencernaan.",
+    "desc": "Modul proyek interaktif yang mengajakmu berperan sebagai detektif biologi untuk membongkar perjalanan makanan sepanjang saluran pencernaan 9 meter—mulai dari zat gizi, kerja otot peristaltik anti-gravitasi, enzim pencerna, hingga perancangan menu sehat remaja.",
+    "status": "Aktif",
+    "color": "ungu",
+    "features": ["Simulasi", "Audio", "Komik", "Kuis"],
+    "htmlUrl": "IPA-PjBL_Kelas8_Makanan_dan_Sistem_Pencernaan.html"
   }
 ]
