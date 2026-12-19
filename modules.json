@@ -17,7 +17,7 @@
     "project": "Poster / Infografis Perbandingan Sel Hewan vs Sel Tumbuhan yang menyoroti 3 kunci pembeda utama (dinding sel, kloroplas, dan vakuola besar) untuk menjawab paradoks kucing lincah vs pohon beringin kaku. Laporan Bukti Simulasi berisi tabel data organel dan catatan hasil pengamatan dari Laboratorium Virtual Mikroskop Cahaya serta Simulasi Eksplorasi Organel Sel.",
     "desc": "Modul bernuansa merah muda ini menerapkan 6 sintaks Project-Based Learning (PjBL) untuk membongkar paradoks kehidupan di taman SMP Negeri 3 Bandung: mengapa kucing bisa berlari lincah sementara pohon beringin berdiri kaku seumur hidupnya padahal keduanya sama-sama tersusun atas sel?",
     "status": "Aktif",
-    "color": "red rose",
+    "color": "red",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA-PjBL_Kelas8_Sel_Hewan_dan_Sel_Tumbuhan.html"
   },
