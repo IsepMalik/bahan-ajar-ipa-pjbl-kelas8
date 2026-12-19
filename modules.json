@@ -1,6 +1,13 @@
 [
   {
+    "id": "Bab 1 - Sel dan Mikroskop",
     "title": "Sel dan Mikroskop",
-    "file": "IPA-PjBL_Kelas8_Sel_dan_Mikroskop.html"
+    "chapter": "Bab 1",
+    "project": "Menyelidiki struktur sel sebagai unit terkecil penyusun makhluk hidup (mengapa tumbuhan berdiri kaku sedangkan hewan bisa bergerak lincah), sekaligus membuktikan bagaimana pengaturan dua lensa (okuler × objektif), cahaya, dan fokus pada mikroskop cahaya menentukan kejernihan gambar spesimen.",
+    "desc": "Modul ajar digital berbasis proyek (PjBL) yang mengajak siswa SMP Negeri 3 Bandung menyelidiki mengapa tumbuhan berdiri kaku sedangkan hewan bergerak lincah melalui pengamatan sel, pengoperasian mikroskop cahaya, simulasi laboratorium virtual, komik 6 halaman, dan podcast audio..",
+    "status": "Aktif",
+    "color": "emerald",
+    "features": ["Simulasi", "Audio", "Komik", "Kuis"],
+    "htmlUrl": "IPA-PjBL_Kelas8_Sel_dan_Mikroskop.html"
   }
 ]
