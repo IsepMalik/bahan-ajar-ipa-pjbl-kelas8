@@ -97,5 +97,16 @@
     "color": "purple",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA-PjBL_Kelas8_Energi.html"
+  },
+  {
+    "id": "mod10",
+    "title": "Pesawat Sederhana",
+    "chapter": "Bab 3 - Pesawat Sederhana",
+    "project": "Purwarupa Mini Sistem Pengangkat / Pemindah Beban Berbasis Pesawat Sederhana Gabungan dari bahan daur ulang (kardus, papan kayu/stik es krim, tutup botol/spul benang, dan tali) disertai Poster Infografis Ilmiah (A3 / digital).",
+    "desc": "Modul ajar digital interaktif ini mengajakmu menyelidiki bagaimana bidang miring, katrol, pengungkit (tuas), dan roda membantu mempermudah pekerjaan manusia. Melalui 6 sintaks Project-Based Learning (PjBL), kamu akan membuktikan bahwa pesawat sederhana tidak menghilangkan besar usaha (W), melainkan memperkecil gaya kuasa (Fk) melalui keuntungan mekanis (KM).",
+    "status": "Aktif",
+    "color": "emerald",
+    "features": ["Simulasi", "Audio", "Komik", "Kuis"],
+    "htmlUrl": "IPA-PjBL_Kelas8_Pesawat_Sederhana.html"
   }
 ]
