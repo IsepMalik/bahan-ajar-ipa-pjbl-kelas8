@@ -119,5 +119,16 @@
     "color": "blue",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA-PjBL_Kelas8_Getaran.html"
+  },
+  {
+    "id": "mod12",
+    "title": "Gelombang",
+    "chapter": "Bab 4 - Gelombang",
+    "project": "Purwarupa Wave & Sound Lab Kit (peraga gelombang transversal tali 3 m, gelombang longitudinal slinki, & pan flute / peluit sedotan 5–10–15 cm) + Poster/Infografis Analisis Cepat Rambat Gelombang.",
+    "desc": "Modul digital interaktif IPA Kelas 8 (Bab 4: Getaran, Gelombang, dan Cahaya — Subbab B: Gelombang) berbasis Project-Based Learning (PjBL) 6 Sintaks. Mengulas perambatan energi tanpa memindahkan medium, gelombang transversal (tali) vs longitudinal (slinki & bunyi), gelombang mekanik vs elektromagnetik, rumus cepat rambat (v = λ / T = λ × f), rentang frekuensi bunyi (infrasonik, audiosonik, ultrasonik), hingga aplikasi ekolokasi dan sonar.",
+    "status": "Aktif",
+    "color": "purple",
+    "features": ["Simulasi", "Audio", "Komik", "Kuis"],
+    "htmlUrl": "IPA8_PjBL_Gelombang.html"
   }
 ]
