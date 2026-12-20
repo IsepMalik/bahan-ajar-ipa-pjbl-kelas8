@@ -61,7 +61,7 @@
     "project": "Alat Peraga Mekanisme Pernapasan Diafragma (Paru-Paru Botol & Balon) + Infografis Kampanye Napas Bersih Tanpa Asap. Kelompok 4–5 siswa (Analis Anatomi & Otot Napas, Perakit Alat Peraga, Operator Simulasi & Grafik, Desainer Infografis & Presenter).",
     "desc": "Modul digital interaktif bernuansa Emerald berbasis Project-Based Learning (PjBL) 6 Sintaks untuk Kelas 8 SMP. Membahas mekanisme inspirasi dan ekspirasi (otot rusuk & diafragma), hubungan volume paru vs tekanan udara, peran silia trakea dan alveolus, fakta 17.000–30.000 napas/hari, hingga bahaya tar, karbon monoksida (CO), dan risiko 3× lipat pada perokok pasif.",
     "status": "Aktif",
-    "color": "emerald",
+    "color": "purple",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA8-PjBL_Sistem_Pernapasan.html"
   }
