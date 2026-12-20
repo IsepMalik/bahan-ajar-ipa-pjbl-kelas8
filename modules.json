@@ -42,5 +42,16 @@
     "color": "emerald",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA-PjBL_Kelas8_Makanan_dan_Sistem_Pencernaan.html"
+  },
+  {
+    "id": "mod5",
+    "title": "Sistem Peredaran Darah",
+    "chapter": "Bab 2 - Sistem Peredaran Darah",
+    "project": "Prototipe Mini Sistem Peredaran Darah Ganda (kode warna biru miskin O₂ & merah kaya O₂) dan Infografis Kampanye "Jantung Sehat Remaja". Kelompok 4–5 siswa (Analis Ruang & Pembuluh, Pelacak Oksigen, Operator Simulasi & Grafik, Desainer Infografis & Presenter).",
+    "desc": "Modul digital interaktif bernuansa biru berbasis Project-Based Learning (PjBL) 6 Sintaks untuk Kelas 8 SMP. Membahas struktur jantung dan katup satu arah, perbandingan pembuluh arteri-vena-kapiler, rute peredaran darah ganda, tekanan darah 120/80 mmHg, lonjakan laju darah saat olahraga, hingga pencegahan hipertensi dan aterosklerosis.",
+    "status": "Aktif",
+    "color": "blue",
+    "features": ["Simulasi", "Audio", "Komik", "Kuis"],
+    "htmlUrl": "IPA-PjBL_Kelas8_Sistem_Peredaran_Darah.html"
   }
 ]
