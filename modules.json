@@ -130,5 +130,16 @@
     "color": "purple",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA8_PjBL_Gelombang.html"
+  },
+  {
+    "id": "mod13",
+    "title": "Cahaya dan Alat Optik",
+    "chapter": "Bab 4 - Cahaya dan Alat Optik",
+    "project": "Purwarupa Kamera Obscura (Lubang Jarum) dari kotak kardus kedap cahaya + Poster/Infografis Diagram Sinar (Pemantulan, Pembiasan, Mata & Teleskop).",
+    "desc": "Modul digital interaktif IPA Kelas 8 (Bab 4: Getaran, Gelombang, dan Cahaya — Subbab C: Cahaya dan Alat Optik) berbasis Project-Based Learning (PjBL) 6 Sintaks. Mengulas sifat cahaya merambat lurus, pemantulan teratur & baur, pembiasan (Snellius), spektrum cahaya tampak (380–750 nm), anatomi indra penglihatan (kornea, pupil, lensa, otot siliar, retina, sel kerucut & sel batang), lensa teleskop (objektif & okuler), kamera obscura, hingga koreksi rabun jauh.",
+    "status": "Aktif",
+    "color": "emerald",
+    "features": ["Simulasi", "Audio", "Komik", "Kuis"],
+    "htmlUrl": "IPA8_PjBL_Cahaya_dan_Alat_Optik.html"
   }
 ]
