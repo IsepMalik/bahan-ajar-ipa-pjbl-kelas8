@@ -86,5 +86,16 @@
     "color": "blue",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA-PjBL_Kelas8_Usaha.html"
+  },
+  {
+    "id": "mod9",
+    "title": "Energi",
+    "chapter": "Bab 3 - Energi",
+    "project": "Purwarupa Mini “Kincir Air / Pembangkit Energi Mekanik Sederhana” berbahan daur ulang (botol plastik, sendok/stik es krim, tusuk sate, dan kardus) beserta Poster Infografis Ilmiah (A3 / Digital) yang memetakan konversi Ep → Ek → Em.",
+    "desc": "Modul digital interaktif bernuansa ungu ini memandu siswa kelas 8 membongkar misteri Energi Potensial (Ep), Energi Kinetik (Ek), dan Energi Mekanik (Em) melalui alur 6 Sintaks Project-Based Learning (PjBL), mulai dari kasus troli 2 kg hingga PLTA Bendungan Jatiluhur.",
+    "status": "Aktif",
+    "color": "purple",
+    "features": ["Simulasi", "Audio", "Komik", "Kuis"],
+    "htmlUrl": "IPA-PjBL_Kelas8_Energi.html"
   }
 ]
