@@ -152,5 +152,16 @@
     "color": "blue",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA8_PJBL_Unsur.html"
+  },
+  {
+    "id": "mod15",
+    "title": "Senyawa",
+    "chapter": "Bab 5 - Senyawa",
+    "project": "Model Molekul 3D (plastisin/styrofoam/digital) & Katalog Infografis A3 Transformasi Senyawa di Sekitar Kita yang membedah minimal 4 senyawa nyata (2 organik & 2 anorganik).",
+    "desc": "Modul digital interaktif IPA Kelas VIII berbasis PjBL (6 Sintaks) yang membedah bagaimana unsur-unsur berikatan kimia membentuk senyawa dengan sifat baru — mulai dari misteri air (H₂O) pemadam api, garam dapur (NaCl), obat maag (Mg(OH)₂), hingga pembeda senyawa organik dan anorganik.",
+    "status": "Aktif",
+    "color": "purple",
+    "features": ["Simulasi", "Audio", "Komik", "Kuis"],
+    "htmlUrl": "IPA8_PJBL_Senyawa.html"
   }
 ]
