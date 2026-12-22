@@ -171,7 +171,7 @@
     "project": "Purwarupa Alat Filtrasi Air Mini (kapas, pasir, kerikil, arang aktif) & Poster Laporan A3/Digital Anatomi & Pemisahan Campuran. Kolaborasi: Kelompok 4 siswa (Koordinator & Uji Sampel, Praktikan Alat Saring & Pemanas, Penelaah Teori, Pengolah Data & Grafik).",
     "desc": "Modul digital interaktif IPA Kelas VIII berbasis PjBL (6 Sintaks) yang membedah rahasia campuran di sekitar kita — mulai dari teh manis (larutan), susu/santan (koloid), kopi tubruk (suspensi), larutan jenuh (karamel), hingga 4 metode pemisahan fisik: filtrasi, evaporasi, distilasi, dan magnetik.",
     "status": "Aktif",
-    "color": "purple",
+    "color": "emerald",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA8_PJBL_Campuran.html"
   },
