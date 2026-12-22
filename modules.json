@@ -196,5 +196,16 @@
     "color": "purple",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA8_PJBL_Lempeng_Tektonik.html"
+  },
+  {
+    "id": "mod19",
+    "title": "Gempa Bumi",
+    "chapter": "Bab 6 - Gempa Bumi",
+    "project": " Purwarupa Seismograf Sederhana / Alat Peraga Triangulasi 3 Titik (kardus/kawat/spidol/papan peta transparan) + Poster Infografis Mitigasi & Edukasi Gempa Bumi (A3 atau Digital).",
+    "desc": "Modul digital interaktif berbasis Project-Based Learning (PjBL 6 Sintaks) bernuansa hijau zamrud yang mengajak siswa Kelas 8 membedah misteri guncangan gempa di lantai 3 sekolah, gelombang P & S, triangulasi 3 seismograf, dan skala Momen Magnitudo (M).",
+    "status": "Aktif",
+    "color": "emerald",
+    "features": ["Simulasi", "Audio", "Komik", "Kuis"],
+    "htmlUrl": "IPA8_PJBL_Gempa_Bumi.html"
   }
 ]
