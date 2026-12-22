@@ -141,5 +141,16 @@
     "color": "emerald",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA8_PjBL_Cahaya_dan_Alat_Optik.html"
+  },
+  {
+    "id": "mod14",
+    "title": "Unsur",
+    "chapter": "Bab 5 - Unsur",
+    "project": "Katalog Digital Interaktif / Poster Infografis Peta Unsur di Sekitar Kita yang memetakan minimal 6 unsur nyata (3 logam & 3 nonlogam) di lingkungan sekolah/rumah.",
+    "desc": "Modul digital interaktif IPA Kelas VIII berbasis PjBL (6 Sintaks) yang mengajak siswa menyelidiki rahasia unsur penyusun benda di sekitar kita, membedakan logam vs nonlogam, mengenal penamaan IUPAC, dan menghubungkan sifat zat dengan struktur atom.",
+    "status": "Aktif",
+    "color": "blue",
+    "features": ["Simulasi", "Audio", "Komik", "Kuis"],
+    "htmlUrl": "IPA8_PJBL_Unsur.html"
   }
 ]
