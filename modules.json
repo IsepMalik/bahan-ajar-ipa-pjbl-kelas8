@@ -192,8 +192,8 @@
     "chapter": "Bab 6 - Lempeng Tektonik",
     "project": "Model Peraga 3D Dinamika Lempeng & Sesar (karton tebal/plastisin/bahan daur ulang yang dapat digerakkan) + Peta Infografis Risiko & Mitigasi Lempeng Indonesia (A3 atau Digital).",
     "desc": "Modul digital interaktif berbasis Project-Based Learning (PjBL 6 Sintaks) bernuansa ungu yang mengajak siswa Kelas 8 menyelidiki mengapa tanah bisa bergeser, mekanisme arus konveksi astenosfer, 3 jenis batas lempeng, serta dampaknya bagi Indonesia.",
-    "status": "emerald",
-    "color": "blue",
+    "status": "Aktif",
+    "color": "purple",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA8_PJBL_Lempeng_Tektonik.html"
   }
