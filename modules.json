@@ -207,5 +207,16 @@
     "color": "emerald",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA8_PJBL_Gempa_Bumi.html"
+  },
+  {
+    "id": "mod20",
+    "title": "Gunung Berapi",
+    "chapter": "Bab 6 - Gunung Berapi",
+    "project": "Maket / Model Penampang 3D Gunung Berapi Aktif (karton/plastisin/bubur kertas/bahan daur ulang dengan zona subduksi, dapur magma, & gradasi warna lava) + Poster Infografis Mitigasi & Energi Geotermal (A3 atau Digital)",
+    "desc": "Modul digital interaktif berbasis Project-Based Learning (PjBL 6 Sintaks) bernuansa biru yang mengajak siswa Kelas 8 menjadi detektif geologi menyelidiki mengapa Indonesia memiliki 127 gunung berapi aktif, bagaimana erupsi terjadi, arti skala suhu warna lava, hingga inovasi energi geotermal.",
+    "status": "Aktif",
+    "color": "blue",
+    "features": ["Simulasi", "Audio", "Komik", "Kuis"],
+    "htmlUrl": "IPA8_PJBL_Gunung_Berapi.html"
   }
 ]
