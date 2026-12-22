@@ -174,5 +174,16 @@
     "color": "purple",
     "features": ["Simulasi", "Audio", "Komik", "Kuis"],
     "htmlUrl": "IPA8_PJBL_Campuran.html"
+  },
+  {
+    "id": "mod17",
+    "title": "Struktur Bumi",
+    "chapter": "Bab 6 - Struktur Bumi",
+    "project": "Model 3D Penampang Lapisan Struktur Bumi Berskala (bahan daur ulang/karton/clay/bola styrofoam) + Poster Infografis Ilmiah (A3 atau Digital)",
+    "desc": "Modul digital interaktif berbasis Project-Based Learning (PjBL 6 Sintaks) yang mengajak siswa Kelas 8 menyelidiki lapisan penyusun Bumi, menguji apakah manusia bisa mengebor tembus Bumi, serta memahami arus konveksi mantel penggerak lempeng tektonik.",
+    "status": "Aktif",
+    "color": "blue",
+    "features": ["Simulasi", "Audio", "Komik", "Kuis"],
+    "htmlUrl": "IPA8_PJBL_Struktur_Bumi.html"
   }
 ]
